@@ -154,6 +154,17 @@ const editorialStyles = `
 .pt-slide[data-layout=P2Verdict] .pt-text h2 {font-size:44px;}
 .pt-slide[data-layout=P2Verdict] .pt-copy {line-height:1.9;}
 .pt-slide[data-layout=P2Verdict] .pt-content>div:last-child {margin-top:64px!important;max-width:1456px;}
+
+.pt-slide[data-layout=WhyDataset] .pt-content {margin-top:64px;}
+.pt-slide[data-layout=WhyDataset] .pt-text h2 {font-size:44px;}
+.pt-slide[data-layout=WhyDataset] .pt-copy {font-size:29px;line-height:1.7;}
+.pt-slide[data-layout=WhyDataset] .pt-node {min-width:145px;}
+.pt-slide[data-layout=WhyDataset] .pt-node-action {font-size:30px;}
+.pt-slide[data-layout=WhyDataset] .pt-note {max-width:700px;}
+.pt-slide[data-layout=NameCritique] .pt-content>div:first-child {gap:110px!important;}
+.pt-slide[data-layout=DetailCritique] .pt-content {margin-top:24px;}
+.pt-slide[data-layout=DetailCritique] .pt-content>div:not(:last-child) {padding-top:5px!important;padding-bottom:5px!important;}
+.pt-slide[data-layout=DetailCritique] .pt-note {font-size:29px;padding-top:10px;}
 `;
 function Footer({source}:{source:string}) {
   const {current,total}=useSlidePageNumber();
@@ -185,6 +196,8 @@ const Roadmap: Page = () => <Frame layout="Roadmap" section="01 研究問題" ti
 const ViSTecConcept: Page = () => <Frame layout="ViSTecConcept" section="01 研究背景 / ViSTec" title="ViSTec：畫面看不清楚，就讓前一拍幫忙" sub="He et al., AAAI 2024：視覺線索＋技術之間的轉移關係" source="ViSTec，Fig. 1；Stroke Classification with Contextual Knowledge，Eq. 7"><div style={row}><div style={{flex:1.5}}><Fig src={vistecFramework} alt="ViSTec 原文 Fig. 1：擊球切分、分類及技術轉移圖" h={530}/></div><div style={{flex:1,...col}}><TextBlock title="先找出每次擊球">從轉播影片定位擊球時刻<br/>再辨認用了哪一種技術</TextBlock><TextBlock title="用前一拍補線索">圖的節點＝技術類別<br/>箭頭權重＝技術接續關係</TextBlock><Callout>畫面判斷＋轉移圖的提示<br/>一起決定這一拍的類別</Callout></div></div></Frame>;
 
 const ViSTecBridge: Page = () => <Frame layout="ViSTecBridge" section="01 研究背景 / 研究定位" title="從「用前後文辨識」，到「把前後文記進資料」" sub="PingTactics 在 §2.1 引用 ViSTec；兩者都關心連續擊球的關係" source="ViSTec，Introduction、Data Descriptions、Eq. 7；PingTactics，§2.1、§3.2、§4.1"><div style={{...row,marginTop:15}}><TextBlock label="ViSTec / 辨識方法" title="前一拍 → 幫助判斷這一拍">影片特徵＋技術轉移圖<br/>輸出技術序列，再分析戰術</TextBlock><TextBlock label="PingTactics / 資料與評估" title="前一拍 ↔ 這一拍 ↔ 下一拍">加上時間、位置與得失分<br/>支援辨識基準與戰術統計</TextBlock></div><div style={{display:'flex',alignItems:'center',gap:28,marginTop:45}}><Node actor="我方第 1 拍" action="Serve 發球"/><Arrow/><Node actor="對手第 2 拍" action="Short 短球"/><Arrow/><Node actor="我方第 3 拍" action="Topspin 上旋"/><div style={{fontSize:28,color:muted,flex:1,lineHeight:1.5}}>三拍連著看，<br/>才看得出攻防安排</div></div><p style={{fontSize:25,color:muted,marginTop:30}}>三拍示意沿用 ViSTec 用語；PingTactics 的 MS-TANet 以 TSM 為基底，未直接沿用 ViSTec 架構</p></Frame>;
+
+const WhyDataset: Page = () => <Frame layout="WhyDataset" section="01 研究背景 / 資料集動機" title="為什麼還需要 PingTactics？" sub="從辨識單拍，走向研究連續擊球與得分結果" source="PingTactics，§1–2；TTStroke-21 [27]；P²ANet [3]"><div style={{display:'grid',gridTemplateColumns:'1fr 80px 1.15fr',gap:48,alignItems:'start'}}><div><TextBlock label="既有資料集" title="各自解決了辨識問題">TTStroke-21：聚焦單個動作<br/>P²ANet：擅長偵測密集與重疊動作</TextBlock><div style={{marginTop:52}}><Callout>但單看動作類別，還難回答「這一拍在整場攻防中有什麼意義？」</Callout></div></div><Arrow/><div><TextBlock label="PingTactics 的補充" title="把一拍放回回合裡">同一筆紀錄保留前一拍、下一拍與得分結果<br/>讓研究者追查球員如何互相回應</TextBlock><div style={{display:'flex',gap:30,alignItems:'center',marginTop:56}}><Node actor="前一拍" action="prev"/><Arrow/><Node actor="這一拍" action="action"/><Arrow/><Node actor="下一拍／結果" action="next + score"/></div></div></div></Frame>;
 
 const Overview: Page = () => <Frame layout="Overview" section="01 研究問題" title={<>資料集是連結<br/>辨識與戰術分析<br/>的中心</>} sub="論文完整框架" source="Fig. 1，§1"><Fig src={framework} alt="Fig. 1：資料建立、分布分析、動作辨識與戰術分析" h={570}/></Frame>;
 
@@ -277,6 +290,7 @@ export const notes: (string | undefined)[] = [
   "今天大概分成這四段。先看資料怎麼記，再看模型怎麼看影片，接著直接讀論文的結果表，最後聊戰術。\n前面先插一個背景：ViSTec 已經在研究怎麼用前一拍的線索幫助辨識。知道它的想法，再回頭看 PingTactics 為什麼要記前後拍，會容易很多。\n數學不用急著背，我們只抓每個方法想解決什麼問題。大家有疑問可以隨時打斷，最後也會留時間討論。\n\n來源：Gong et al., PingTactics, ACM TOMM 22(4), Article 93 (2026)，§1–6。DOI: https://doi.org/10.1145/3788868。",
   "先看 ViSTec 的想法。桌球很快，球拍又小，有時候連人都看不清楚。它就想：既然這一拍很模糊，能不能問問前一拍，提供一點線索？\n左邊是原文架構圖，不用追所有小方塊。先找出每次擊球，再用畫面猜技術；旁邊的圖則記錄不同技術通常怎麼接。每個點是一種技術，箭頭的權重代表接續關係。\n這張圖先從訓練資料的技術序列建立，訓練時還會調整。分類時把畫面分數和前一拍對應的轉移權重合起來，所以它不是寫死「上一拍是什麼，下一拍就一定是什麼」。\n來源：He et al., ViSTec (2024)，提供的 PDF pp. 1–4，Fig. 1、Eq. 7。https://doi.org/10.1609/aaai.v38i8.28692。原圖擷取自 Fig. 1，© 2024 AAAI，未改繪。",
   "那它跟今天這篇有什麼關係？PingTactics 在相關研究裡有引用 ViSTec，兩篇都覺得單看一拍不夠。\n可以這樣分：ViSTec 比較在意「怎麼用前一拍幫電腦認準這一拍」；PingTactics 比較在意「資料能不能把前一拍、下一拍和結果都記清楚，方便做辨識和戰術研究」。MS-TANet 的基底是 TSM，不能因此說它直接接上了 ViSTec 的圖模型。\n底下用發球、短球、上旋球連成三拍。ViSTec 提到，連續三拍常是戰術分析的基本單位：自己出球、看對手回應，再做下一個選擇。這是概念例子，沿用 ViSTec 的英文名稱，別直接當成 PingTactics 類別的一對一翻譯。\n來源：PingTactics，§2.1、§3.2、§4.1，https://doi.org/10.1145/3788868；ViSTec，Introduction、Data Descriptions and Notations、Eq. 7，https://doi.org/10.1609/aaai.v38i8.28692。中文流程為教學圖解。",
+  "前面看到，ViSTec 會用前一拍幫忙辨認眼前這拍。作者接著問：資料本身能不能把這些關係留下來？\nTTStroke-21 主要看單個動作，P²ANet 很適合找出影片裡密集或重疊的擊球。不過，如果想問『對手上一拍打了什麼、我怎麼回、最後誰得分』，光有單拍的類別還不夠。\n所以 PingTactics 把前一拍、下一拍和得分結果串到同一個回合裡。這樣就能開始研究球員怎麼互相回應，以及哪些動作組合常出現在得分或失分情境。這是作者建立資料集的核心動機；後面也要檢查，論文的實驗是否真的用上這些資訊。\n\n來源：Gong et al., PingTactics，§1–2，參考文獻 [3]、[27]。",
   "這張是作者的總覽圖。我們先沿著它走一遍：從比賽影片開始，記下每一拍，再整理動作、時間、位置和結果。\n接著分兩條路。一條讓模型練習認動作；另一條把一拍接一拍的關係整理成表，看哪些攻防常常一起出現。後面會把這兩條路分開說。\n先記住一件事：這篇有做辨識實驗，也有分析戰術資料，但還沒有完整驗證「全自動辨識之後，給教練的建議到底準不準」。\n\n來源：Gong et al., PingTactics, ACM TOMM 22(4), Article 93 (2026)，Fig. 1，§1。DOI: https://doi.org/10.1145/3788868。",
   "資料裡有七位頂尖男單選手。作者用 2025 年 3 月 27 日的排名，挑出五位非中國選手，再加上樊振東和林詩棟。所以這是當時的取樣方式，不是現在的排名。\n影片至少要有 1080p、每秒 25 格，同一回合也不能一直換鏡頭。這樣比較容易看清楚、標得準。\n但大家可以想一下：如果改成社團練球的手機影片，或者換成不同程度的球員，模型還認不認得出來？這份實驗還沒有回答這些情況。\n\n來源：Gong et al., PingTactics, ACM TOMM 22(4), Article 93 (2026)，Table 1；§3.1。DOI: https://doi.org/10.1145/3788868。",
   "一筆資料可以想成一張「這一拍的小卡」。除了影片，還會記他打了什麼、什麼時候打、位置在哪裡，以及前後發生什麼事。\n論文把這些合在一起稱為 multimodal。這裡主要是影片加上多種標註，不是已經同時拿聲音、手環感測器和影片來做融合。\n另外也有回合編號、這是第幾拍、兩拍相隔多久。記住，資料有這些欄位，不代表每個辨識模型都把它們拿來當輸入。\n\n來源：Gong et al., PingTactics, ACM TOMM 22(4), Article 93 (2026)，Fig. 2；§3.2；§6。DOI: https://doi.org/10.1145/3788868。",
@@ -318,4 +332,4 @@ export const notes: (string | undefined)[] = [
   "想繼續讀的話，可以照興趣挑。想了解細密的動作偵測，看 P²ANet；想知道前一拍怎麼幫助辨識，就看前面介紹的 ViSTec；想研究影片預訓練，可以追 VideoMAE V2。\n這次主要根據提供的 PingTactics 和 ViSTec 兩份 PDF。PingTactics 原圖依 CC BY 4.0 引用；新增的 ViSTec 圖來自其 Fig. 1，著作權仍屬原作者與出版方，沒有把它標成 PingTactics 的授權。\n閱讀入口：P²ANet https://doi.org/10.1145/3633516；ViSTec https://doi.org/10.1609/aaai.v38i8.28692；VideoMAE V2 https://doi.org/10.1109/CVPR52729.2023.01398。\n\n來源：Gong et al., PingTactics, ACM TOMM 22(4), Article 93 (2026)，p. 1；References [3]、[13]、[41]。DOI: https://doi.org/10.1145/3788868。",
 ];
 export const meta: SlideMeta = { title: "PingTactics｜桌球動作辨識與戰術分析", createdAt: "2026-12-16T07:35:38.244Z" };
-export default [Cover, Question, Roadmap, ViSTecConcept, ViSTecBridge, Overview, Cohort, Schema, Chain, Annotation, Distribution, Taxonomy, Split, Baselines, Model, Scales, Metrics, Results, Ablation, ScaleCount, Failure, Matrix, Probability, Quadrants, Patterns, Entropy, Hugo, HugoEnd, PositionCritique, PipelineCritique, UncertaintyCritique, NameCritique, DetailCritique, ContextCritique, P2Taxonomy, P2Overlap, P2Scale, P2Dimensions, P2Verdict, Limits, Repro, Takeaways, FullResults, Reading] satisfies Page[];
+export default [Cover, Question, Roadmap, ViSTecConcept, ViSTecBridge, WhyDataset, Overview, Cohort, Schema, Chain, Annotation, Distribution, Taxonomy, Split, Baselines, Model, Scales, Metrics, Results, Ablation, ScaleCount, Failure, Matrix, Probability, Quadrants, Patterns, Entropy, Hugo, HugoEnd, PositionCritique, PipelineCritique, UncertaintyCritique, NameCritique, DetailCritique, ContextCritique, P2Taxonomy, P2Overlap, P2Scale, P2Dimensions, P2Verdict, Limits, Repro, Takeaways, FullResults, Reading] satisfies Page[];
