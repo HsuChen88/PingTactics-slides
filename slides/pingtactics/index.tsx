@@ -127,6 +127,12 @@ const editorialStyles = `
 .pt-slide[data-layout="figureSplit"] .pt-text {padding-top:20px;}
 .pt-slide[data-layout="quadrantFigure"] .pt-content {margin-top:30px;}
 .pt-slide[data-layout="quadrantFigure"] .pt-fig {height:650px!important;object-position:center center;}
+.pt-slide[data-layout="conclusion"] .pt-content {margin-top:86px;}
+.pt-conclusion {display:grid;grid-template-columns:.95fr 1.05fr;gap:112px;align-items:start;}
+.pt-conclusion-claim {font-size:67px;line-height:1.17;letter-spacing:-1.8px;font-weight:600;margin:0;max-width:700px;}
+.pt-conclusion-points {list-style:none;counter-reset:point;margin:0;padding:0;}
+.pt-conclusion-points li {counter-increment:point;display:grid;grid-template-columns:62px 1fr;gap:24px;padding:20px 0 30px;border-top:1px solid #cdd2d1;font-size:30px;line-height:1.35;}
+.pt-conclusion-points li::before {content:counter(point,decimal-leading-zero);font-size:22px;color:var(--osd-accent);padding-top:4px;}
 
 .pt-slide { width:100%;height:100%;box-sizing:border-box;padding:72px 112px 112px;background:var(--osd-bg);color:var(--osd-text);font-family:var(--osd-font-body);position:relative; }
 .pt-slide * { box-sizing:border-box; }
@@ -329,6 +335,7 @@ const S43: Page = () => <Frame layout="split" section="DISCUSSION · RELATED MET
 const S49: Page = () => <Frame layout="index" section="FOR OUR DATASET" title="Write claims at the level the evidence supports" sub="Separate observations, hypotheses, and validated effects." source="Derived from Gong et al., 2026, §§5–6"><ol className="pt-numbered"><li>State what is annotated and what models use</li><li>Define denominators, labels, and evaluation protocols</li><li>Discuss population scope, leakage, and failure cases</li></ol></Frame>;
 
 const S54: Page = () => <Frame layout="index" section="APPENDIX · REPRODUCIBILITY" title="Model details still needed for reproduction" sub="A concrete checklist for our own paper." source="Gong et al., 2026, §4.1; Tables 3, 5–6"><ol className="pt-numbered"><li>Window length and sample allocation at each scale</li><li>Feature fusion and attention placement</li><li>Training schedule, weights, code, and random seeds</li></ol></Frame>;
+const Conclusion: Page = () => <Frame layout="conclusion" section="CONCLUSION" title="The takeaway for our own dataset paper" sub="Link the annotation, the research question, and the evidence." source="Gong et al., 2026, §§3–6; our synthesis"><div className="pt-conclusion"><p className="pt-conclusion-claim">Rally-linked labels open new questions.</p><ol className="pt-conclusion-points"><li>Recognition and tactics demonstrate two separate uses.</li><li>Positional value, automation, and tactical payoff need further tests.</li><li>Define fields, publish protocols, and validate the claimed use.</li></ol></div></Frame>;
 
 export const notes: (string | undefined)[] = [
   "今天用 PingTactics 當案例，想回答三件事：作者怎麼把比賽影片做成資料集、用哪些實驗展示資料的用途，以及我們若寫自己的資料集論文，還要準備什麼證據。接下來先從「只認出單拍動作，為什麼還不夠？」開始。",
@@ -365,7 +372,8 @@ export const notes: (string | undefined)[] = [
   "前一頁看到辨識與戰術分析是兩條分開的路；現在回頭看第 15 頁的模型差距穩不穩。原文只有單次結果，沒有多個隨機種子或信賴區間。若要支持模型優劣的說法，可以補多次訓練、同一測試片段的成對預測，並按比賽估計不確定性。數字與逐欄解讀都放在第 15 頁的備忘錄。",
   "模型小差距需要不確定性；戰術結果則需要更直接的效益檢驗。其他研究提供了幾種做法。\n第一類是三段指標法：把一分拆成發搶、接搶、相持三段，算每段的得分率和使用率，國內外很多桌球研究、甚至國家隊備戰都用這套。之後也延伸出四段法，和把頻率跟得分率合起來的戰術效益模型。\n\n第二類是馬可夫鏈模擬：用轉移機率模擬比賽，再問「多用一點這個戰術，勝率會變多少」，而且會先檢查模擬的結果跟真實比賽對不對得上。Tac-Simur 更進一步，用二階模型模擬，再找專家評估系統有沒有用。\n\n第三類是預測型的基準，例如羽球的 ShuttleNet，在沒看過的回合預測下一拍，用交叉熵和誤差來評分。足球的 VAEP 則替每個動作算出它讓得分機率增加或減少多少。\n\n對 PingTactics 來說，最直接的補強是：報告每種轉換的得分率與信賴區間，再在測試集做下一拍預測。",
   "前一頁看到評估方法要對準主張；回到我們自己的資料集論文，寫作時也要分清楚三件事：實際觀察、可能解釋、已經驗證的效果。樣本、分母、切分方式、失敗案例都要報清楚。",
-  "前一頁說主張要有對應證據；最後還要讓別人做得出來。如果要重做作者模型，我們還需要尺度視窗長度、八段怎麼分配、特徵怎麼融合、注意力放在哪，以及訓練設定。寫自己的資料集論文時，這些也要給別人查得到。",
+  "前一頁說主張要有對應證據；接著還要讓別人做得出來。如果要重做作者模型，我們還需要尺度視窗長度、八段怎麼分配、特徵怎麼融合、注意力放在哪，以及訓練設定。寫自己的資料集論文時，這些也要給別人查得到。下一頁把這些要求收成今天的結論。",
+  "前一頁談到別人能不能重做模型，最後把整篇帶回來。PingTactics 最值得學的是把每一拍和前後拍、得分結果連起來，讓單拍辨識以外的問題也能被研究。\n\n動作辨識和四象限矩陣分別展示了資料集的兩種用途；位置標註的價值、從影片自動產生戰術分析，以及常見配對是否真的更有效，還需要進一步驗證。\n\n如果我們要寫自己的資料集論文，就先說清楚新增什麼標註、讓哪個問題變得可研究，再用能重做的基準實驗和對應主張的下游檢驗支持它。這就是今天最想留下的結論。",
 ];
 export const meta: SlideMeta = { title: "PingTactics | Dataset design, evidence, and tactical analysis", createdAt: "2026-12-16T07:35:38.244Z" };
-export default [S01, S02, S03, S04, S05, S06, S08, S09, S11, S12, S13, S14, S16, S17, S18, S20, S22, S24, WhyTactics, S26, WhyStats, S27, S28, S29, S31, S33, S34, S35, S37, S38, S39, S40, S43, S49, S54] satisfies Page[];
+export default [S01, S02, S03, S04, S05, S06, S08, S09, S11, S12, S13, S14, S16, S17, S18, S20, S22, S24, WhyTactics, S26, WhyStats, S27, S28, S29, S31, S33, S34, S35, S37, S38, S39, S40, S43, S49, S54, Conclusion] satisfies Page[];
